@@ -2,6 +2,9 @@
 
 Proyecto didáctico completo con **backend en Rust** en arquitectura de 3 capas (`axum` + `sqlx` + PostgreSQL) y **app móvil en Flutter** con soporte **offline-first** (`sqflite` + sincronización incremental por lotes + visor 3D `.glb` generado en Blender).
 
+<img width="1080" height="1920" alt="image" src="https://github.com/user-attachments/assets/754215df-006f-4db2-99e6-e31820091950" />
+
+
 ---
 
 ## Arquitectura de la solución
