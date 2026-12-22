@@ -2,7 +2,7 @@
 
 Proyecto didáctico completo con **backend en Rust** en arquitectura de 3 capas (`axum` + `sqlx` + PostgreSQL) y **app móvil en Flutter** con soporte **offline-first** (`sqflite` + sincronización incremental por lotes + visor 3D `.glb` generado en Blender).
 
-<img width="1080" height="1920" alt="image" src="https://github.com/user-attachments/assets/754215df-006f-4db2-99e6-e31820091950" />
+<img width="1078" height="604" alt="image" src="https://github.com/user-attachments/assets/682551e5-9f7d-4ce2-ac55-7eb0f4cb0e0f" />
 
 
 ---
@@ -184,6 +184,19 @@ Ejecutar la app apuntando al backend local según el entorno:
   ```bash
   flutter run --dart-define=API_URL=http://192.168.1.50:8080
   ```
+
+---
+## Capturas de funcionamiento en Dispositivo Movil
+
+### Pantalla principal con el auto realizado en Blender, corredores y pistas a seleccionar
+<img width="468" height="1040" alt="image" src="https://github.com/user-attachments/assets/d674fb6b-2172-46d5-93fe-6ee09a2dc97b" />
+
+### Registro de vueltas realizadas por los pilotos, según las pistas guardadas de forma local
+<img width="468" height="1040" alt="image" src="https://github.com/user-attachments/assets/09bd5a8e-df4b-4ab1-ac7a-2bb0e5fdd2de" />
+
+### Tabla de Posiciones filtrado por pista, y botón para sincronizar a la BD en línea
+<img width="468" height="1040" alt="image" src="https://github.com/user-attachments/assets/b0081fc7-23ab-40da-b6cd-4ad178e86750" />
+
 
 ---
 
