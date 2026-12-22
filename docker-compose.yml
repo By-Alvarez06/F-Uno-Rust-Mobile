@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-funo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-funo}
+      POSTGRES_DB: ${POSTGRES_DB:-funo}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-funo} -d ${POSTGRES_DB:-funo}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-funo}:${POSTGRES_PASSWORD:-funo}@postgres:5432/${POSTGRES_DB:-funo}
+      PORT: 8080
+      RUST_LOG: backend=info,tower_http=info
+    ports:
+      - "8080:8080"
+
+volumes:
+  pg_data:
